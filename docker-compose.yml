@@ -1,6 +1,6 @@
 services:
-  # ===== DEVELOPMENT =====
-  # Use this for day-to-day development with hot reload
+  # ========== DEVELOPMENT ==========
+  # Command: docker compose up
   dev:
     build:
       context: .
@@ -18,7 +18,8 @@ services:
     tty: true
     command: npm run dev -- --host
 
-  # ===== PRODUCTION BUILD =====
+
+  # ========== PRODUCTION ==========
   # Use this to build your site for production
   # Command: docker compose run --rm build
   build:
@@ -36,7 +37,8 @@ services:
     profiles:
       - build
 
-  # ===== PRODUCTION PREVIEW =====
+
+  # ========== PREVIEW ==========
   # Use this to preview the production build locally
   # Command: docker compose --profile prod up prod
   prod:
