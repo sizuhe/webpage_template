@@ -1,6 +1,6 @@
 services:
   # ========== DEVELOPMENT ==========
-  # Command: docker compose up
+  # Command: docker compose up dev
   dev:
     build:
       context: .
