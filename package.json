@@ -1,0 +1,16 @@
+{
+  "name": "webpage_template",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "author": "Simón Zuluaga H.",
+  "license": "MIT",
+  "dependencies": {
+    "astro": "^4.0.0",
+    "bulma": "^1.0.0",
+    "alpinejs": "^3.13.0",
+    "sass": "^1.70.0"
+  }
+}

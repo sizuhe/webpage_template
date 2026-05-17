@@ -1,0 +1,56 @@
+services:
+  # ===== DEVELOPMENT =====
+  # Use this for day-to-day development with hot reload
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: astro-dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "3000:4321"
+    environment:
+      - NODE_ENV=development
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    command: npm run dev -- --host
+
+  # ===== PRODUCTION BUILD =====
+  # Use this to build your site for production
+  # Command: docker compose run --rm build
+  build:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    container_name: astro-build
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=production
+    working_dir: /app
+    command: npm run build
+    profiles:
+      - build
+
+  # ===== PRODUCTION PREVIEW =====
+  # Use this to preview the production build locally
+  # Command: docker compose --profile prod up prod
+  prod:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    container_name: astro-prod
+    volumes:
+      - ./dist:/app/dist:ro
+    ports:
+      - "3001:4321"
+    environment:
+      - NODE_ENV=production
+    working_dir: /app
+    command: npm run preview -- --host
+    profiles:
+      - prod
