@@ -30,6 +30,37 @@ const description = "Defined description";
 
 
 
+    <section class="section" id="features">
+      <div class="container">
+        <h2 class="title has-text-centered mb-6">Why Astro?</h2>
+        <div class="columns is-multiline">
+          <div class="column is-one-third">
+            <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false"
+                 :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
+              <h2 class="title is-4">⚡ Lightning Fast</h2>
+              <p>Astro ships zero JavaScript by default, making your sites incredibly fast.</p>
+            </div>
+          </div>
+          <div class="column is-one-third">
+            <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false"
+                 :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
+              <h2 class="title is-4">🎨 Beautiful Design</h2>
+              <p>Bulma provides a clean, modern design system that's easy to customize.</p>
+            </div>
+          </div>
+          <div class="column is-one-third">
+            <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false"
+                 :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
+              <h2 class="title is-4">✨ Interactive</h2>
+              <p>Alpine.js adds interactivity without the overhead of large JavaScript frameworks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
     <section class="section" id="interactive">
         <div class="container">
             <div class="box">

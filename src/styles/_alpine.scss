@@ -1,0 +1,20 @@
+/*
+This file contains styles related to Alpine.js, a lightweight JavaScript framework for building interactive web interfaces.
+*/
+
+@use './variables' as vars;
+
+
+
+
+
+/* * ----- ALPINE ELEMENTS ----- * */
+/* Hide Alpine elements while loading */
+[x-cloak] {
+    display: none !important;
+}
+
+/* Smooth transitions */
+[x-transition] {
+    transition: all vars.$time-short ease-in-out;
+}

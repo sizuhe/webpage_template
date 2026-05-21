@@ -1,0 +1,14 @@
+/*
+This file is the integration of the multiple scss files. This is the only file that should be imported in the main layout file.
+*/
+
+/* @use 'bulma'; */
+@use './components';
+@use './alpine';
+@use './variables' as vars;
+
+// Bulma theme
+@use 'bulma/sass' with (
+    $dark: vars.$color-dark,
+    $white: vars.$color-white,
+);
