@@ -156,6 +156,7 @@ docker compose build --no-cache dev
 
 
 # References
+- [Bulma framework](https://bulma.io/)
 - [Astro - Installation guide](https://docs.astro.build/en/install-and-setup/)
 - [Astro - Project structure](https://docs.astro.build/en/basics/project-structure/)
 - [Astro - Cloudflare deployment](https://docs.astro.build/en/guides/deploy/cloudflare/)
