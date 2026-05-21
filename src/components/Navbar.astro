@@ -1,41 +1,39 @@
 ---
 // Navbar.astro - Reusable navbar component
+
+import { DEFAULT_TITLE } from '../config';
 ---
 
 
 
 
 
-<nav class="navbar is-dark" x-data="{ active: false }" role="navigation" aria-label="main navigation">
-  <div class="navbar-brand">
-    <a class="navbar-item" href="/">
-      <strong>My Site</strong>
-    </a>
+<nav class="navbar" x-data="{ active: false }" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="/">
+            <strong>{DEFAULT_TITLE}</strong>
+        </a>
 
-    <a role="button" class="navbar-burger" :class="{ 'is-active': active }"
-       aria-label="menu" aria-expanded="false" @click="active = !active">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-    </a>
-  </div>
-
-  <div class="navbar-menu" :class="{ 'is-active': active }">
-    <div class="navbar-start">
-      <a class="navbar-item" href="/">Home</a>
-      <a class="navbar-item" href="/">About</a>
-      <a class="navbar-item" href="/">Blog</a>
+        <a role="button" class="navbar-burger" :class="{ 'is-active': active }" aria-label="menu" aria-expanded="false" @click="active = !active">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
     </div>
 
-    <div class="navbar-end">
-      <div class="navbar-item">
-        <div class="buttons">
-          <a class="button is-primary">
-            <strong>Sign up</strong>
-          </a>
-          <a class="button is-light">Log in</a>
+
+
+    <div class="navbar-menu" :class="{ 'is-active': active }">
+        <div class="navbar-start">
+            <a class="navbar-item" href="/">Home</a>
+            <a class="navbar-item" href="/">About</a>
+            <a class="navbar-item" href="/">Blog</a>
         </div>
-      </div>
+
+
+        <div class="navbar-end">
+            <a class="navbar-item" href="/">Last item</a>
+        </div>
     </div>
-  </div>
 </nav>
