@@ -9,6 +9,6 @@ This file is the integration of the multiple scss files. This is the only file t
 
 // Bulma theme
 @use 'bulma/sass' with (
-    $dark: vars.$color-dark,
-    $white: vars.$color-white,
+  $dark: vars.$color-dark,
+  $white: vars.$color-white,
 );

@@ -11,10 +11,10 @@ This file contains styles related to Alpine.js, a lightweight JavaScript framewo
 /* * ----- ALPINE ELEMENTS ----- * */
 /* Hide Alpine elements while loading */
 [x-cloak] {
-    display: none !important;
+  display: none !important;
 }
 
 /* Smooth transitions */
 [x-transition] {
-    transition: all vars.$time-short ease-in-out;
+  transition: all vars.$time-short ease-in-out;
 }

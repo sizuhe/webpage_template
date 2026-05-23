@@ -11,87 +11,82 @@ const description = "Defined description";
 
 
 <Layout title={title} description={description}>
-    <section class="hero is-fullheight-with-navbar is-info">
-        <div class="hero-body">
-            <div class="container has-text-centered">
-                <h1 class="title">
-                    {title}
-                </h1>
-                <p class="subtitle">
-                    Built with <strong>Astro</strong>, <strong>Bulma</strong>, and <strong>Alpine.js</strong>
-                </p>
-                <div class="buttons is-centered mt-6">
-                    <a class="button is-primary is-large" href="/">Example</a>
-                    <a class="button is-light is-large" href="#interactive">Try It Out</a>
-                </div>
-            </div>
+  <section class="hero is-fullheight-with-navbar is-info">
+    <div class="hero-body">
+      <div class="container has-text-centered">
+        <h1 class="title">
+          {title}
+        </h1>
+        <p class="subtitle">
+          Built with <strong>Astro</strong>, <strong>Bulma</strong>, and <strong>Alpine.js</strong>
+        </p>
+        <div class="buttons is-centered mt-6">
+          <a class="button is-primary is-large" href="/">Example</a>
+          <a class="button is-light is-large" href="#interactive">Try It Out</a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
 
 
-    <section class="section" id="features">
-      <div class="container">
-        <h2 class="title has-text-centered mb-6">Why Astro?</h2>
-        <div class="columns is-multiline">
-          <div class="column is-one-third">
-            <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false"
-                 :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
-              <h2 class="title is-4">⚡ Lightning Fast</h2>
-              <p>Astro ships zero JavaScript by default, making your sites incredibly fast.</p>
-            </div>
+  <section class="section" id="features">
+    <div class="container">
+      <h2 class="title has-text-centered mb-6">Why Astro?</h2>
+      <div class="columns is-multiline">
+        <div class="column is-one-third">
+          <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false" :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
+            <h2 class="title is-4">⚡ Lightning Fast</h2>
+            <p>Astro ships zero JavaScript by default, making your sites incredibly fast.</p>
           </div>
-          <div class="column is-one-third">
-            <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false"
-                 :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
-              <h2 class="title is-4">🎨 Beautiful Design</h2>
-              <p>Bulma provides a clean, modern design system that's easy to customize.</p>
-            </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false" :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
+            <h2 class="title is-4">🎨 Beautiful Design</h2>
+            <p>Bulma provides a clean, modern design system that's easy to customize.</p>
           </div>
-          <div class="column is-one-third">
-            <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false"
-                 :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
-              <h2 class="title is-4">✨ Interactive</h2>
-              <p>Alpine.js adds interactivity without the overhead of large JavaScript frameworks.</p>
-            </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false" :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
+            <h2 class="title is-4">✨ Interactive</h2>
+            <p>Alpine.js adds interactivity without the overhead of large JavaScript frameworks.</p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
 
 
-    <section class="section" id="interactive">
-        <div class="container">
-            <div class="box">
-                <h2 class="title">Interactive Example with Alpine.js</h2>
-                <p class="mb-4">Click the button below to see Alpine.js in action:</p>
+  <section class="section" id="interactive">
+    <div class="container">
+      <div class="box">
+        <h2 class="title">Interactive Example with Alpine.js</h2>
+        <p class="mb-4">Click the button below to see Alpine.js in action:</p>
 
-                <div x-data="{ count: 0 }">
-                    <div class="field is-grouped mb-4">
-                        <p class="control">
-                            <button class="button is-success" @click="count++">
-                                Increment (<span x-text="count"></span>)
-                            </button>
-                        </p>
-                        <p class="control">
-                            <button class="button is-danger" @click="count = 0">Reset</button>
-                        </p>
-                    </div>
+        <div x-data="{ count: 0 }">
+          <div class="field is-grouped mb-4">
+            <p class="control">
+              <button class="button is-success" @click="count++">Increment (<span x-text="count"></span>)</button>
+            </p>
+            <p class="control">
+              <button class="button is-danger" @click="count = 0">Reset</button>
+            </p>
+          </div>
 
-                    <p x-show="count > 0" class="mb-2">
-                        <strong>Count: <span x-text="count"></span></strong>
-                    </p>
+          <p x-show="count > 0" class="mb-2">
+            <strong>Count: <span x-text="count"></span></strong>
+          </p>
 
-                    <p x-show="count > 5" class="has-text-warning">
-                        ⚠️ You've counted pretty high!
-                    </p>
+          <p x-show="count > 5" class="has-text-warning">
+            ⚠️ You've counted pretty high!
+          </p>
 
-                    <p x-show="count === 10" class="has-text-success">
-                        🎉 You reached 10!
-                    </p>
-                </div>
-            </div>
+          <p x-show="count === 10" class="has-text-success">
+            🎉 You reached 10!
+          </p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 </Layout>
