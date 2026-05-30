@@ -6,17 +6,16 @@ services:
       context: .
       dockerfile: Dockerfile.dev
     container_name: astro-dev
+    user: "node"
     volumes:
       - .:/app
       - /app/node_modules
     ports:
-      - "3000:4321"
+      - "127.0.0.1:3000:4321"
     environment:
       - NODE_ENV=development
-    working_dir: /app
     stdin_open: true
     tty: true
-    command: npm run dev -- --host
 
 
   # ========== PRODUCTION ==========
@@ -26,13 +25,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.prod
+      target: build
     container_name: astro-build
+    user: "node"
     volumes:
       - .:/app
       - /app/node_modules
     environment:
       - NODE_ENV=production
-    working_dir: /app
     command: npm run build
     profiles:
       - build
@@ -45,14 +45,18 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.prod
+      target: runtime
     container_name: astro-prod
+    user: "node"
     volumes:
       - ./dist:/app/dist:ro
     ports:
-      - "3001:4321"
+      - "127.0.0.1:3000:4321"
     environment:
       - NODE_ENV=production
-    working_dir: /app
-    command: npm run preview -- --host
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     profiles:
       - prod

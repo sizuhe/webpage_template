@@ -8,9 +8,9 @@
   "author": "Simón Zuluaga H.",
   "license": "MIT",
   "dependencies": {
-    "astro": "^4.0.0",
-    "bulma": "^1.0.0",
-    "alpinejs": "^3.13.0",
-    "sass": "1.94.2"
+    "astro": "6.4.2",
+    "bulma": "1.0.4",
+    "alpinejs": "3.15.12",
+    "sass": "1.100.0"
   }
 }

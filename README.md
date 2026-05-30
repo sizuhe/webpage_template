@@ -38,8 +38,17 @@ webpage_astro/
 
 
 ## Workflow
+### Build
+To create the Docker images and also generate the `package-lock.json` file, run the following command in your terminal:
+```bash
+docker compose run --rm dev npm install --package-lock-only
+```
+
+> If you want to update packages you must change the `npm ci` command inside the `Dockerfile.dev` file to `npm install` and then run the above command again to update the `package-lock.json` file with the new versions.
+
+
 ### Development
-To start developing, run the following command in your terminal, then open `http://localhost:3000` in your browser to see your site:
+To create or run the developing environment, run the following command in your terminal, then open `http://localhost:3000` in your browser to see your site:
 ```bash
 docker compose up dev
 ```
