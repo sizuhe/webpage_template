@@ -1,16 +1,55 @@
 ---
-// Footer.astro - Reusable footer component
+// Site footer built from SITE, FOOTER, CONTACT and SOCIALS in src/config.ts.
+import Icon from './Icon.astro';
+import { CONTACT, FOOTER, SITE, SOCIALS } from '../config';
 
-import { DEFAULT_TITLE } from '../config';
+const year = new Date().getFullYear();
 ---
 
+<footer class="footer site-footer">
+  <div class="container">
+    <div class="columns is-multiline">
+      <div class="column is-5-desktop is-12-tablet">
+        <p class="title is-5 mb-2">{SITE.name}</p>
+        <p class="mb-4">{FOOTER.tagline}</p>
+        <p>
+          <a href={`mailto:${CONTACT.email}`} class="icon-text">
+            <span class="icon"><Icon name="mail" /></span>
+            <span>{CONTACT.email}</span>
+          </a>
+        </p>
+      </div>
 
+      {FOOTER.columns.map((col) => (
+        <div class="column">
+          <p class="title is-6 mb-3">{col.title}</p>
+          <ul>
+            {col.links.map((link) => (
+              <li class="mb-2">
+                <a
+                  href={link.href}
+                  {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
 
-
-
-<footer class="footer">
-  <div class="content has-text-centered">
-    <p>TEMPLATE WEBSITE FOOTER - THIS MUST BE CHANGED</p>
-    <p>{ DEFAULT_TITLE }</p>
+    <div class="footer-bottom is-flex is-flex-wrap-wrap is-justify-content-space-between is-align-items-center is-gap-2">
+      <p class="is-size-7">© {year} {SITE.name}. All rights reserved.</p>
+      {SOCIALS.length > 0 && (
+        <div class="buttons">
+          {SOCIALS.map((s) => (
+            <a class="button is-small" href={s.href} target="_blank" rel="noopener noreferrer" title={s.label}>
+              <span class="icon"><Icon name={s.icon} label={s.label} /></span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
   </div>
 </footer>

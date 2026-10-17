@@ -1,0 +1,66 @@
+/*
+Element-level defaults and small helpers Bulma doesn't ship.
+Colours come from Bulma's CSS variables (cv.getVar), so light and dark themes
+both work without extra rules.
+*/
+
+@use "bulma/sass/utilities/css-variables" as cv;
+
+/* ----- PAGE ----- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;   // anchor targets don't hide under the navbar
+}
+
+// Sticky footer: short pages still push the footer to the bottom
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main {
+  flex: 1 0 auto;
+}
+
+address {
+  font-style: normal;
+}
+
+:focus-visible {
+  outline: 2px solid cv.getVar("link");
+  outline-offset: 2px;
+}
+
+/* ----- HELPERS ----- */
+// "Skip to content", visible only when reached with the keyboard
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: -9999px;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: cv.getVar("radius");
+  background-color: cv.getVar("scheme-invert");
+  color: cv.getVar("scheme-main");
+
+  &:focus {
+    left: 0.5rem;
+  }
+}
+
+// Inline SVG icons inherit the text colour and sit on the text baseline
+.svg-icon {
+  flex: none;
+  vertical-align: -0.125em;
+}
+
+// Hide Alpine-controlled elements until Alpine has started
+[x-cloak] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

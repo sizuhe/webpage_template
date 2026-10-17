@@ -1,0 +1,38 @@
+---
+// Page section: Bulma section + container with an optional heading.
+//
+// <Section id="team" title="Our team" lead="Short intro." subtle>
+//   …content…
+// </Section>
+interface Props {
+  id?: string;
+  title?: string;
+  /** One or two sentences under the title. */
+  lead?: string;
+  /** Tinted background, useful to alternate sections. */
+  subtle?: boolean;
+  /** Bulma section size. */
+  size?: 'small' | 'medium' | 'large';
+  /** Narrow, centred container for text-heavy sections. */
+  narrow?: boolean;
+  class?: string;
+}
+const { id, title, lead, subtle = false, size, narrow = false, class: className } = Astro.props;
+const headingId = id && title ? `${id}-title` : undefined;
+---
+
+<section
+  id={id}
+  class:list={['section', { 'is-subtle': subtle, [`is-${size}`]: size }, className]}
+  aria-labelledby={headingId}
+>
+  <div class:list={['container', { 'is-max-tablet': narrow }]}>
+    {(title || lead) && (
+      <header class="mb-5">
+        {title && <h2 id={headingId} class="title is-3">{title}</h2>}
+        {lead && <p class="subtitle is-6 measure has-text-grey">{lead}</p>}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>

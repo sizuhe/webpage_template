@@ -1,0 +1,37 @@
+---
+// Closing band with a heading, one line of text and up to two buttons.
+//
+// <CallToAction title="Ready to start?" text="…" primary={{ label: 'Contact us', href: '/contact/' }} />
+import type { NavLink } from '../config';
+
+interface Props {
+  title: string;
+  text?: string;
+  primary: NavLink;
+  secondary?: NavLink;
+}
+const { title, text, primary, secondary } = Astro.props;
+---
+
+<section class="hero is-primary">
+  <div class="hero-body">
+    <div class="container">
+      <div class="columns is-vcentered">
+        <div class="column">
+          <h2 class="title is-3">{title}</h2>
+          {text && <p class="subtitle is-6 measure">{text}</p>}
+        </div>
+        <div class="column is-narrow">
+          <div class="buttons">
+            <a class="button is-light" href={primary.href}>{primary.label}</a>
+            {secondary && (
+              <a class="button is-primary is-inverted is-outlined" href={secondary.href}>
+                {secondary.label}
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

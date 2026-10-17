@@ -1,0 +1,39 @@
+---
+// Title band at the top of inner pages: Bulma hero + breadcrumb.
+// "Home" is added to the breadcrumb automatically; the last crumb is the current page.
+//
+// <PageHeader title="About" subtitle="Who we are" breadcrumbs={[{ label: 'About' }]} />
+import type { Crumb } from '../lib/types';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  breadcrumbs?: Crumb[];
+}
+const { title, subtitle, breadcrumbs = [] } = Astro.props;
+const crumbs: Crumb[] = breadcrumbs.length ? [{ label: 'Home', href: '/' }, ...breadcrumbs] : [];
+---
+
+<section class="hero is-subtle page-header">
+  <div class="hero-body">
+    <div class="container">
+      {crumbs.length > 0 && (
+        <nav class="breadcrumb is-small" aria-label="Breadcrumb">
+          <ul>
+            {crumbs.map((c, i) => {
+              const last = i === crumbs.length - 1;
+              return (
+                <li class:list={{ 'is-active': last }}>
+                  <a href={c.href ?? '#'} aria-current={last ? 'page' : undefined}>{c.label}</a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+      <h1 class="title is-2">{title}</h1>
+      {subtitle && <p class="subtitle is-5 measure mt-1">{subtitle}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

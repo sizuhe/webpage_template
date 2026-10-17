@@ -1,0 +1,38 @@
+---
+// Grid of short items (features, services, values…) using Bulma's fixed grid.
+//
+// <FeatureList cols={3} items={[{ icon: 'shield', title: 'Reliable', text: '…', href: '/services/' }]} />
+import Icon from './Icon.astro';
+import type { Feature } from '../lib/types';
+
+interface Props {
+  items: Feature[];
+  /** Columns from tablet up (always 1 on mobile). */
+  cols?: 2 | 3 | 4;
+  /** Wrap each item in a Bulma box. */
+  boxed?: boolean;
+}
+const { items, cols = 3, boxed = false } = Astro.props;
+---
+
+<div class:list={['fixed-grid has-1-cols-mobile', `has-2-cols-tablet has-${cols}-cols-desktop`]}>
+  <div class="grid is-gap-4">
+    {items.map((f) => (
+      <div class:list={['cell', { box: boxed }]}>
+        {f.icon && (
+          <span class="feature-icon">
+            <Icon name={f.icon} size="1.35rem" />
+          </span>
+        )}
+        <h3 class="title is-5 mb-2">{f.title}</h3>
+        <p>{f.text}</p>
+        {f.href && (
+          <a class="icon-text mt-3" href={f.href}>
+            <span>Learn more</span>
+            <span class="icon"><Icon name="arrow-right" /></span>
+          </a>
+        )}
+      </div>
+    ))}
+  </div>
+</div>

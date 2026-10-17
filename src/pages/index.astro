@@ -1,92 +1,136 @@
 ---
-import Layout from '../layouts/Layout.astro';
+// Home page: hero, features, two-column intro, latest posts, call to action.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import FeatureList from '../components/FeatureList.astro';
+import PostCard from '../components/PostCard.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Icon from '../components/Icon.astro';
+import { BLOG, SITE } from '../config';
+import { getPosts } from '../lib/posts';
+import type { Feature } from '../lib/types';
 
+const features: Feature[] = [
+  {
+    icon: 'layers',
+    title: 'First service',
+    text: 'Two or three sentences describing what this is and who it is for. Keep it concrete.',
+    href: '/services/',
+  },
+  {
+    icon: 'shield',
+    title: 'Second service',
+    text: 'Explain the outcome a visitor gets, not the internal process behind it.',
+    href: '/services/',
+  },
+  {
+    icon: 'chart',
+    title: 'Third service',
+    text: 'If a number or a short example helps, put it here instead of an adjective.',
+    href: '/services/',
+  },
+];
 
-const title = "Defined title";
-const description = "Defined description";
+const highlights = ['A specific fact about the organization', 'Where you work and with whom', 'How long you have been doing it'];
+
+const latest = (await getPosts()).slice(0, BLOG.homeCount);
 ---
 
-
-
-
-
-<Layout title={title} description={description}>
-  <section class="hero is-fullheight-with-navbar is-info">
+<BaseLayout>
+  <section class="hero is-medium is-subtle">
     <div class="hero-body">
-      <div class="container has-text-centered">
-        <h1 class="title">
-          {title}
-        </h1>
-        <p class="subtitle">
-          Built with <strong>Astro</strong>, <strong>Bulma</strong>, and <strong>Alpine.js</strong>
-        </p>
-        <div class="buttons is-centered mt-6">
-          <a class="button is-primary is-large" href="/">Example</a>
-          <a class="button is-light is-large" href="#interactive">Try It Out</a>
+      <div class="container">
+        <div class="columns is-vcentered">
+          <div class="column is-7">
+            <h1 class="title is-1">A clear headline that says what you do</h1>
+            <p class="subtitle is-5 measure mt-4">
+              One or two sentences that explain who the site is for and what they can do here.
+            </p>
+            <div class="buttons mt-5">
+              <a class="button is-primary is-medium" href="/contact/">Get in touch</a>
+              <a class="button is-medium" href="/services/">See services</a>
+            </div>
+          </div>
+          <div class="column is-4 is-offset-1">
+            <div class="box">
+              <p class="title is-6 mb-3">At a glance</p>
+              <ul>
+                {highlights.map((h) => (
+                  <li class="icon-text mb-2 is-flex-wrap-nowrap">
+                    <span class="icon has-text-primary"><Icon name="check" /></span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <Section id="services" title="What we do" lead="A short line introducing the services below.">
+    <FeatureList items={features} cols={3} />
+  </Section>
 
+  <Section id="about" subtle>
+    <div class="columns is-vcentered">
+      <div class="column is-6">
+        <h2 class="title is-3">About {SITE.name}</h2>
+        <div class="content">
+          <p>
+            A paragraph about the organization: what it does, since when and for whom. Write it the way you
+            would explain it to someone in person.
+          </p>
+          <p>A second, shorter paragraph with a detail that makes it specific.</p>
+        </div>
+        <a class="button is-primary is-outlined" href="/about/">More about us</a>
+      </div>
+      <div class="column is-5 is-offset-1">
+        <nav class="level is-mobile box">
+          <div class="level-item has-text-centered">
+            <div>
+              <p class="is-size-7 has-text-grey mb-1">Years</p>
+              <p class="title is-4">10</p>
+            </div>
+          </div>
+          <div class="level-item has-text-centered">
+            <div>
+              <p class="is-size-7 has-text-grey mb-1">Projects</p>
+              <p class="title is-4">120</p>
+            </div>
+          </div>
+          <div class="level-item has-text-centered">
+            <div>
+              <p class="is-size-7 has-text-grey mb-1">Clients</p>
+              <p class="title is-4">45</p>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </Section>
 
-  <section class="section" id="features">
-    <div class="container">
-      <h2 class="title has-text-centered mb-6">Why Astro?</h2>
+  {latest.length > 0 && (
+    <Section id="latest" title="Latest posts">
       <div class="columns is-multiline">
-        <div class="column is-one-third">
-          <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false" :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
-            <h2 class="title is-4">⚡ Lightning Fast</h2>
-            <p>Astro ships zero JavaScript by default, making your sites incredibly fast.</p>
+        {latest.map((post) => (
+          <div class="column is-4-desktop is-6-tablet">
+            <PostCard post={post} />
           </div>
-        </div>
-        <div class="column is-one-third">
-          <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false" :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
-            <h2 class="title is-4">🎨 Beautiful Design</h2>
-            <p>Bulma provides a clean, modern design system that's easy to customize.</p>
-          </div>
-        </div>
-        <div class="column is-one-third">
-          <div class="box" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false" :style="hover && 'box-shadow: 0 8px 20px rgba(0,0,0,0.15)'">
-            <h2 class="title is-4">✨ Interactive</h2>
-            <p>Alpine.js adds interactivity without the overhead of large JavaScript frameworks.</p>
-          </div>
-        </div>
+        ))}
       </div>
-    </div>
-  </section>
+      <a class="icon-text mt-2" href="/blog/">
+        <span>All posts</span>
+        <span class="icon"><Icon name="arrow-right" /></span>
+      </a>
+    </Section>
+  )}
 
-
-
-  <section class="section" id="interactive">
-    <div class="container">
-      <div class="box">
-        <h2 class="title">Interactive Example with Alpine.js</h2>
-        <p class="mb-4">Click the button below to see Alpine.js in action:</p>
-
-        <div x-data="{ count: 0 }">
-          <div class="field is-grouped mb-4">
-            <p class="control">
-              <button class="button is-success" @click="count++">Increment (<span x-text="count"></span>)</button>
-            </p>
-            <p class="control">
-              <button class="button is-danger" @click="count = 0">Reset</button>
-            </p>
-          </div>
-
-          <p x-show="count > 0" class="mb-2">
-            <strong>Count: <span x-text="count"></span></strong>
-          </p>
-
-          <p x-show="count > 5" class="has-text-warning">
-            ⚠️ You've counted pretty high!
-          </p>
-
-          <p x-show="count === 10" class="has-text-success">
-            🎉 You reached 10!
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-</Layout>
+  <CallToAction
+    title="Have a project in mind?"
+    text="Tell us what you need and we'll reply within two working days."
+    primary={{ label: 'Contact us', href: '/contact/' }}
+    secondary={{ label: 'Read the FAQ', href: '/services/#faq' }}
+  />
+</BaseLayout>

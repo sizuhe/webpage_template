@@ -1,0 +1,29 @@
+---
+// Standard inner page: BaseLayout + PageHeader (title, subtitle, breadcrumb).
+// The slot is full-width, so compose the body from <Section> blocks.
+//
+// <PageLayout title="About" subtitle="…" breadcrumbs={[{ label: 'About' }]}>
+//   <Section title="…">…</Section>
+// </PageLayout>
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import type { DefaultProps } from '../config';
+import type { Crumb } from '../lib/types';
+
+export interface Props extends DefaultProps {
+  title: string;
+  subtitle?: string;
+  /** Defaults to a single crumb with the page title. Pass [] to hide it. */
+  breadcrumbs?: Crumb[];
+}
+
+const { title, subtitle, breadcrumbs, ...meta } = Astro.props;
+---
+
+<BaseLayout {...meta} title={title} description={meta.description ?? subtitle}>
+  <slot name="head" slot="head" />
+  <PageHeader title={title} subtitle={subtitle} breadcrumbs={breadcrumbs ?? [{ label: title }]}>
+    <slot name="header" />
+  </PageHeader>
+  <slot />
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+// HTML shell shared by every page: <head>/SEO, navbar, footer.
+// Pages normally use PageLayout (adds the title band); use BaseLayout directly
+// for pages that build their own top section, like the home page.
+import '../styles/main.scss';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, withDefaults, type DefaultProps } from '../config';
+
+export interface Props extends DefaultProps {}
+
+const meta = withDefaults(Astro.props);
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
+const image = meta.image ? new URL(meta.image, Astro.site ?? SITE.url) : undefined;
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="robots" content={meta.robots} />
+    {meta.keywords && <meta name="keywords" content={meta.keywords} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:type" content={meta.type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+
+    <!-- Applies a saved light/dark choice before the first paint (no flash). -->
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+
+    <slot name="head" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Navbar />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import '../lib/alpine.js';
+    </script>
+  </body>
+</html>

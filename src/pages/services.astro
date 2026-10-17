@@ -1,0 +1,123 @@
+---
+// Services page: service cards, plan comparison table, FAQ, call to action.
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/Section.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Icon from '../components/Icon.astro';
+
+const services = [
+  {
+    title: 'First service',
+    text: 'What the service is, who it is for and what the client receives at the end.',
+    points: ['Deliverable one', 'Deliverable two', 'Typical duration'],
+  },
+  {
+    title: 'Second service',
+    text: 'Describe the scope in plain words. Link to a case study or blog post if you have one.',
+    points: ['Deliverable one', 'Deliverable two', 'Typical duration'],
+  },
+  {
+    title: 'Third service',
+    text: 'Mention what is not included if visitors often assume it is.',
+    points: ['Deliverable one', 'Deliverable two', 'Typical duration'],
+  },
+];
+
+const plans = ['Basic', 'Standard', 'Extended'];
+const rows: [string, ...(string | boolean)[]][] = [
+  ['Feature one', true, true, true],
+  ['Feature two', false, true, true],
+  ['Feature three', false, false, true],
+  ['Support', 'Email', 'Email & phone', 'Dedicated contact'],
+  ['Price', 'From $—', 'From $—', 'On request'],
+];
+
+const faq = [
+  { q: 'How do we get started?', a: 'Describe the first step: a call, a form, a short questionnaire.' },
+  { q: 'How long does a typical project take?', a: 'Give a range and what it depends on.' },
+  { q: 'Do you work with clients abroad?', a: 'Answer directly, then add any conditions.' },
+  { q: 'How is pricing calculated?', a: 'Explain the model (fixed, hourly, per project) in one or two sentences.' },
+];
+---
+
+<PageLayout title="Services" subtitle="What we offer, how the plans compare and answers to common questions.">
+  <Section>
+    <div class="columns is-multiline">
+      {services.map((s) => (
+        <div class="column is-4-desktop is-6-tablet">
+          <div class="card is-fullheight">
+            <header class="card-header">
+              <p class="card-header-title">{s.title}</p>
+            </header>
+            <div class="card-content">
+              <p class="mb-4">{s.text}</p>
+              <ul>
+                {s.points.map((pt) => (
+                  <li class="icon-text mb-1">
+                    <span class="icon has-text-success"><Icon name="check" /></span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <footer class="card-footer">
+              <a class="card-footer-item" href="/contact/">Ask about this service</a>
+            </footer>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="plans" title="Plans" lead="Compare what each plan includes." subtle>
+    <div class="table-container box p-0">
+      <table class="table is-fullwidth is-hoverable mb-0">
+        <thead>
+          <tr>
+            <th scope="col"><span class="is-sr-only">Feature</span></th>
+            {plans.map((p) => <th scope="col" class="has-text-centered">{p}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([label, ...cells]) => (
+            <tr>
+              <th scope="row">{label}</th>
+              {cells.map((c) => (
+                <td class="has-text-centered">
+                  {typeof c === 'boolean' ? (
+                    c ? (
+                      <span class="icon has-text-success"><Icon name="check" label="Included" /></span>
+                    ) : (
+                      <span class="has-text-grey-light" aria-label="Not included">—</span>
+                    )
+                  ) : (
+                    c
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section id="faq" title="Frequently asked questions" narrow>
+    <div>
+      {faq.map((item) => (
+        <details class="faq-item">
+          <summary>{item.q}</summary>
+          <div class="content">
+            <p>{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </Section>
+
+  <CallToAction
+    title="Not sure which plan fits?"
+    text="Send us a short description and we'll recommend one."
+    primary={{ label: 'Contact us', href: '/contact/' }}
+  />
+</PageLayout>

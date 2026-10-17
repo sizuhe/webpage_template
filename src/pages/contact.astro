@@ -1,0 +1,112 @@
+---
+// Contact page: Bulma form + contact details.
+// The form posts to CONTACT.formAction (src/config.ts). While that is empty the form is disabled.
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT } from '../config';
+
+const ready = CONTACT.formAction.length > 0;
+const topics = ['General question', 'Services', 'Support', 'Other'];
+---
+
+<PageLayout title="Contact" subtitle="Send us a message and we'll get back to you within two working days.">
+  <Section>
+    <div class="columns">
+      <div class="column is-7">
+        {!ready && import.meta.env.DEV && (
+          <div class="notification is-warning is-light">
+            The form is disabled: set <code>CONTACT.formAction</code> in <code>src/config.ts</code>. (Only visible in
+            development.)
+          </div>
+        )}
+
+        <form action={ready ? CONTACT.formAction : undefined} method="post">
+          <fieldset disabled={!ready}>
+            <div class="columns mb-0">
+              <div class="column field mb-0">
+                <label class="label" for="name">Name</label>
+                <div class="control">
+                  <input class="input" id="name" name="name" type="text" autocomplete="name" required />
+                </div>
+              </div>
+              <div class="column field mb-0">
+                <label class="label" for="email">Email</label>
+                <div class="control">
+                  <input class="input" id="email" name="email" type="email" autocomplete="email" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="topic">Topic</label>
+              <div class="control">
+                <div class="select is-fullwidth">
+                  <select id="topic" name="topic">
+                    {topics.map((t) => <option>{t}</option>)}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="message">Message</label>
+              <div class="control">
+                <textarea class="textarea" id="message" name="message" rows="6" required></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="control">
+                <label class="checkbox">
+                  <input type="checkbox" name="consent" required />
+                  I agree to the <a href="/privacy/">privacy policy</a>.
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="control">
+                <button class="button is-primary" type="submit">Send message</button>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <div class="column is-4 is-offset-1">
+        <aside class="box">
+          <p class="title is-6 mb-4">Contact details</p>
+
+          <div class="mb-4">
+            <p class="icon-text">
+              <span class="icon has-text-primary"><Icon name="mail" /></span>
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            </p>
+            <button class="button is-small mt-2" type="button" x-data="copy" data-text={CONTACT.email} x-on:click="copy()">
+              <span class="icon is-small"><Icon name="copy" /></span>
+              <span x-text="label">Copy</span>
+            </button>
+          </div>
+
+          <p class="icon-text mb-4">
+            <span class="icon has-text-primary"><Icon name="phone" /></span>
+            <a href={`tel:${CONTACT.phone.replace(/\s+/g, '')}`}>{CONTACT.phone}</a>
+          </p>
+
+          <div class="icon-text mb-4 is-flex-wrap-nowrap is-align-items-flex-start">
+            <span class="icon has-text-primary"><Icon name="map-pin" /></span>
+            <address>
+              {CONTACT.address.map((line) => <span class="is-block">{line}</span>)}
+            </address>
+          </div>
+
+          <p class="icon-text">
+            <span class="icon has-text-primary"><Icon name="clock" /></span>
+            <span>{CONTACT.hours}</span>
+          </p>
+        </aside>
+      </div>
+    </div>
+  </Section>
+</PageLayout>

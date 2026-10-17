@@ -1,14 +1,21 @@
 /*
-This file is the integration of the multiple scss files. This is the only file that should be imported in the main layout file.
+Single stylesheet entry point, imported once in layouts/BaseLayout.astro.
+
+Order matters: Bulma must be configured (`with`) before any partial loads one of
+its modules, otherwise Sass reports "module already loaded, can't be configured".
 */
 
-/* @use 'bulma'; */
-@use './components';
-@use './alpine';
-@use './variables' as vars;
+@use "variables" as v;
 
-// Bulma theme
-@use 'bulma/sass' with (
-  $dark: vars.$color-dark,
-  $white: vars.$color-white,
+@use "bulma/sass" with (
+  $primary: v.$primary,
+  $link: v.$link,
+  $family-primary: v.$family-primary,
+  $family-code: v.$family-code,
+  $radius-small: v.$radius-small,
+  $radius: v.$radius,
+  $radius-large: v.$radius-large
 );
+
+@use "base";
+@use "components";

@@ -1,194 +1,176 @@
 /*
-This file contains styles for specific components and elements used throughout the webpage as class modifiers, ids, responsive behavior, etc.
+Adjustments to Bulma components plus the few classes Bulma has no equivalent for.
+Layout, spacing, colour and typography helpers stay in the markup
+(columns, section, container, mt-*, has-text-*, is-size-*…).
 */
 
-@use './variables' as vars;
+@use "bulma/sass/utilities/css-variables" as cv;
+@use "bulma/sass/utilities/mixins" as mx;
 
-
-
-
-
-/* * ----- TAGS MODIFIERS ----- * */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 8rem;
-}
-body {
-  overflow-x: hidden;
+/* ----- NAVBAR ----- */
+.navbar.has-border {
+  border-bottom: 1px solid cv.getVar("border-weak");
 }
 
-
-
-/* * ----- FONTS ----- * */
-/*@font-face {
-  font-display: swap;
-  font-family: 'Oxygen';
-  font-style: normal;
-  font-weight: 300;
-  src: url('/assets/fonts/Oxygen-Light.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Oxygen';
-  font-style: normal;
-  font-weight: 400;
-  src: url('/assets/fonts/Oxygen-Regular.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Oxygen';
-  font-style: normal;
-  font-weight: 700;
-  src: url('/assets/fonts/Oxygen-Bold.woff2') format('woff2');
-}*/
-
-
-
-/* * ----- HELPERS ----- * */
-/* Custom */
-/* .is-rounded {
-  border-radius: 4px;
-} */
-
-
-/* Material icon */
-/* .material-icons.md-18 { font-size: 18px; }
-.material-icons.md-24 { font-size: 24px; }
-.material-icons.md-36 { font-size: 36px; }
-.material-icons.md-48 { font-size: 48px; }
-
-.material-icons.md-dark { color: var(black); }
-.material-icons.md-dark.md-inactive { color: rgba(0, 0, 0, 0.25); }
-
-.material-icons.md-light { color: var(--white-ter); }
-.material-icons.md-light.md-inactive { color: rgba(255, 255, 255, 0.25); } */
-
-
-
-/* * ----- CLASS MODIFIERS ----- * */
-.navbar {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-
-  .navbar-item {
-    &:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-    }
-  }
-}
-
-/* .navbar-menu.is-active {
-    text-align: center;
-    background-color: transparent;
-    box-shadow: none;
-  }
-.navbar.is-fixed-top {
-  background-color: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(8px);
-  border-radius: 1rem;
-  margin-inline: 17em;
-  margin-top: 1.5em
-}
-.navbar-item {
-  border-radius: var(--radius);
-  transition: background-color var(--time-short) ease;
-}
-.navbar-item:hover {
-  background-color: rgba(0, 0, 0, 0.075);
+// Bulma styles the burger for <a>; reset the native button look so <button> works too
+button.navbar-burger {
+  border: 0;
+  background: none;
+  font: inherit;
   color: inherit;
-} */
+}
 
-
-/* .box {
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-
-  &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transform: translateY(-2px);
-  }
-} */
-
-
-/* .button {
-  transition: all vars.$time-short ease;
-
-  &:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+@include mx.desktop {
+  // Keyboard users: open hoverable dropdowns when an item inside has focus
+  .navbar-item.has-dropdown:focus-within .navbar-dropdown {
+    display: block;
   }
 
-  &:active:not(:disabled) {
-    transform: translateY(0);
+  // Current page: thin underline instead of a filled background
+  .navbar-start > .navbar-item.is-active,
+  .navbar-start > .has-dropdown.is-active > .navbar-link {
+    box-shadow: inset 0 -2px 0 cv.getVar("primary");
   }
-} */
+}
 
+/* ----- THEME TOGGLE (moon in light mode, sun in dark mode) ----- */
+.theme-toggle {
+  .icon-sun {
+    display: none;
+  }
+}
+@mixin show-sun {
+  .theme-toggle {
+    .icon-sun  { display: inline-block; }
+    .icon-moon { display: none; }
+  }
+}
+:root[data-theme="dark"] {
+  @include show-sun;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include show-sun;
+  }
+}
 
-/* .hero {
-  background-image: linear-gradient(135deg, rgba(0, 102, 204, 0.8) 0%, rgba(255, 107, 107, 0.8) 100%);
-  background-size: cover;
-  background-position: center;
+/* ----- PAGE HEADER & SECTIONS ----- */
+// Light tinted band behind page titles and alternating sections (themed by Bulma)
+.hero.is-subtle,
+.section.is-subtle {
+  background-color: cv.getVar("background");
+}
 
-  .title {
-    font-size: 3.5rem;
-    font-weight: 700;
-    line-height: 1.1;
+.page-header {
+  border-bottom: 1px solid cv.getVar("border-weak");
+
+  .breadcrumb {
+    margin-bottom: 0.75rem;
+  }
+}
+
+// Readable line length for long text blocks
+.measure {
+  max-width: 42rem;
+}
+
+/* ----- CARDS ----- */
+// Cards in the same row get the same height; the footer sticks to the bottom
+.card.is-fullheight {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .card-content {
+    flex-grow: 1;
+  }
+}
+
+.card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+// Square icon badge used in feature lists
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1rem;
+  border-radius: cv.getVar("radius");
+  // soft/bold variants adapt to the dark theme (light/dark variants don't)
+  background-color: cv.getVar("primary-soft");
+  color: cv.getVar("primary-bold");
+}
+
+/* ----- FAQ (native <details>) ----- */
+.faq-item {
+  border-bottom: 1px solid cv.getVar("border-weak");
+
+  summary {
+    padding-block: 1rem;
+    font-weight: cv.getVar("weight-semibold");
+    color: cv.getVar("text-strong");
+    cursor: pointer;
   }
 
-  .subtitle {
-    font-size: 1.5rem;
-    opacity: 0.95;
+  .content {
+    padding-bottom: 1rem;
   }
-} */
+}
 
+/* ----- FOOTER ----- */
+.site-footer {
+  // Bulma's .footer has 6rem bottom padding; a site footer needs less
+  padding-block: 3rem 1.5rem;
+  border-top: 1px solid cv.getVar("border-weak");
 
-/* .card {
-  transition: all 0.3s ease;
-
-  &:hover {
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  }
-} */
-
-
-/* .footer {
-  background-color: #fafafa;
-  padding: 3rem 1.5rem;
-  margin-top: 4rem;
-  border-top: 1px solid #e8e8e8;
-
-  a {
-    color: vars.$primary;
-    text-decoration: none;
+  a:not(.button) {
+    color: cv.getVar("text");
 
     &:hover {
-      text-decoration: underline;
+      color: cv.getVar("link");
     }
   }
-} */
 
-
-
-/* * ----- RESPONSIVE BEHAVIOR ----- * */
-/* Tablet */
-/* @media screen and (max-width: 1024px) {
-  .navbar.is-fixed-top {
-      margin-inline: 3em;
-  }
-} */
-
-
-/* Mobile */
-@media screen and (max-width: 768px) {
-  .hero .title {
-    font-size: 2rem;
+  .footer-bottom {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid cv.getVar("border-weak");
   }
 
-  .hero .subtitle {
-    font-size: 1rem;
+  @include mx.mobile {
+    padding-block: 2rem 1.25rem;
   }
+}
 
-  .columns {
-    .column {
-      margin-bottom: 1.5rem;
-    }
+// Linked card titles keep the title colour until hovered
+.card .title a {
+  color: inherit;
+
+  &:hover {
+    color: cv.getVar("link");
   }
+}
+
+// Boxes inside a Bulma grid: the grid gap already spaces them
+.grid > .box {
+  margin-bottom: 0;
+}
+
+// Round initials placeholder (swap for <img> in .image.is-48x48 when you have photos)
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: cv.getVar("primary-soft");
+  color: cv.getVar("primary-bold");
+  font-weight: cv.getVar("weight-semibold");
 }

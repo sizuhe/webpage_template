@@ -1,172 +1,155 @@
-# Webpage development guide
-This guide explains how to develop, build, and deploy your Astro site using Docker.
+# Engineering Portfolio Template
 
+A personal portfolio site for engineers, built with **Astro**, **Bulma** and **Alpine.js** and run entirely in Docker.
 
+- Sidebar navigation that highlights the section you're reading, plus an availability badge
+- Home page sections: Hero, About, Experience, Awards, Projects and Contact
+- A project archive page and a separate page for each project, written in Markdown
+- Beige light theme and warm dark theme, with a toggle button
+- Builds to static HTML; the production image serves it with nginx
 
-## Project overview
-The Docker setup includes three separate services:
+All content is placeholder ("John Doe"). Replace it with your own: see [Customize](#customize).
 
-| Service | Purpose | Port | Command |
-|---------|---------|------|---------|
-| **dev** | Development with hot reload | 3000 | `docker compose up dev` |
-| **build** | Create production build | - | `docker compose run --rm build` |
-| **prod** | Preview production site | 3001 | `docker compose --profile prod up prod` |
+| | Version |
+|---|---|
+| Astro | 6.4.2 |
+| Bulma | 1.0.4 |
+| Alpine.js | 3.15.12 |
+| Sass | 1.100.0 |
+| Node (inside Docker) | 22 (Astro needs ≥ 22.12) |
 
+---
 
-### Structure
+## Quick start
+
 ```bash
-webpage_astro/
+docker compose up dev
+```
+
+Open http://localhost:3000. Pages reload automatically when you save a file.
+
+## Commands
+
+| Task | Command | URL |
+|---|---|---|
+| Start the dev server | `docker compose up dev` | http://localhost:3000 |
+| Build static files into `./dist` | `docker compose run --rm dev npm run build` | — |
+| Run the production image (nginx) | `docker compose --profile prod up --build prod` | http://localhost:3000 |
+| Reinstall dependencies after editing `package.json` | `docker compose up --build -V dev` | — |
+
+---
+
+## Customize
+
+### 1. Basic setup
+
+1. Put your name, links, about text, skills, experience and awards in `src/config.ts`.
+2. Replace the example projects in `src/content/projects/` (see [Adding a project](#adding-a-project)).
+3. Put your résumé at `public/cv.pdf`.
+4. Set `site` in `astro.config.mjs` to your real URL. It's used for canonical links and social previews.
+
+### Adding a project
+
+Create one Markdown file per project in `src/content/projects/`. The fields are checked at build time, so a typo stops the build and shows an error instead of producing a broken card.
+
+```md
+---
+title: My Project
+summary: One or two sentences (max 320 characters).
+category: avionics        # avionics | space | structures | robotics | software | testing
+date: 2026-05-01          # used for sorting
+period: 2025–2026         # optional, shown instead of the year
+highlights:               # optional
+  - EKF sensor fusion
+  - 45 min endurance
+achievement: 1st place, Some Competition   # optional trophy line
+tags: [C, Embedded]       # tech stack
+featured: true            # show on the home page
+cover: ./my-project.png   # optional image placed next to the .md file
+repo: https://github.com/you/my-project   # optional
+demo: https://example.com                 # optional
+draft: false              # true = only visible in the dev server
+---
+
+Write-up in Markdown…
+```
+
+The category labels are in `CATEGORIES` in `src/config.ts`. Their dot colours are the `--cat-*` variables in `src/styles/_tokens.scss`.
+
+### Home-page sections
+
+Each section is a component in `src/components/sections/`. To reorder or remove one, edit the list in `src/pages/index.astro`, then update `NAV` in `src/config.ts` so the sidebar matches.
+
+### Colours and theme
+
+All colours and fonts are CSS variables in `src/styles/_tokens.scss`.
+
+- The site follows the visitor's light or dark OS setting. The moon/sun button overrides it, and the choice is remembered in `localStorage`.
+- **Dark-only site:** copy the dark values into the first `:root` block and remove the toggle button from `src/components/Sidebar.astro`.
+
+---
+
+## Project structure
+
+```
+.
 ├── src/
-│   ├── components/          # Reusable Astro components
-│   │   ├── Navbar.astro
+│   ├── config.ts                 ← your data (name, links, about, skills, experience, awards)
+│   ├── content/projects/*.md     ← one file per project
+│   ├── content.config.ts         project fields, checked at build time
+│   ├── components/
+│   │   ├── sections/             Hero, About, Experience, Awards, Projects, Contact
+│   │   ├── Sidebar.astro         navigation, availability badge, theme toggle
+│   │   ├── ProjectCard.astro     project card on the home page
+│   │   ├── Section.astro         shared section header
+│   │   ├── DotList.astro         "• item • item" lists
+│   │   ├── Icon.astro            inline SVG icons
 │   │   └── Footer.astro
-│   ├── layouts/             # Templates for page structures
-│   │   └── Layout.astro
-│   ├── pages/               # Individual pages (auto-routed)
-│   │   └── index.astro
-│   ├── styles/              # SCSS files for styling
-│   │   └── global.scss
-│   └── public/              # Static assets (images, fonts, etc)
-├── astro.config.mjs         # Astro configuration
-├── package.json             # Project dependencies and scripts
-├── Dockerfile.dev           # Docker configuration for development
-├── Dockerfile.prod          # Docker configuration for production build
-├── docker-compose.yml       # Docker compose configuration
-└── README.md                # Guide documentation 
+│   ├── layouts/BaseLayout.astro  <head>, sidebar and main page shell
+│   ├── lib/
+│   │   ├── alpine.js             all interactivity: menu, theme, scroll-spy, copy button
+│   │   └── projects.ts           project sorting and filtering helpers
+│   ├── pages/                    index, projects/ (archive + detail pages), 404
+│   └── styles/
+│       ├── global.scss           loads Bulma and the two files below
+│       ├── _tokens.scss          ← colours and fonts
+│       └── _site.scss            layout and components
+├── public/                       favicon.svg, cv.pdf (add yours)
+├── astro.config.mjs
+├── docker-compose.yml            dev and prod services
+├── Dockerfile.dev                Node image for the dev server
+├── Dockerfile.prod               builds the site, then serves dist/ with nginx
+└── nginx.conf                    page routing, 404 page and caching for production
 ```
-
-
-
-## Workflow
-### Build
-To create the Docker images and also generate the `package-lock.json` file, run the following command in your terminal:
-```bash
-docker compose run --rm dev npm install --package-lock-only
-```
-
-> If you want to update packages you must change the `npm ci` command inside the `Dockerfile.dev` file to `npm install` and then run the above command again to update the `package-lock.json` file with the new versions.
-
-
-### Development
-To create or run the developing environment, run the following command in your terminal, then open `http://localhost:3000` in your browser to see your site:
-```bash
-docker compose up dev
-```
-
-
-### Production
-The following command creates an optimized production build of your site on `./dist/` folder. It compiles your source code into static files, minifies assets, and prepares everything for deployment:
-```bash
-docker compose run --rm build
-```
-
-> After running this command, the `dist/` folder in your project directory will contain the production-ready version of your site, which you can deploy to any static hosting service.
-
-
-### Previewing the Production Build
-After building, you can preview the production-optimized version locally to ensure everything works as expected before deploying, accessing it at `http://localhost:3001`:
-```bash
-docker compose --profile prod up prod
-```
-
-
-
-## Addons
-### Interactivity
-Use Alpine.js directives in your HTML:
-```html
-<div x-data="{ open: false }">
-  <button @click="open = !open">Toggle</button>
-  <div x-show="open">Hidden content</div>
-</div>
-```
-
-
-### Reusable components
-Add `.astro` files to `src/components/`:
-```astro
----
-// src/components/MyComponent.astro
-interface Props {
-  title: string;
-}
-
-const { title } = Astro.props;
----
-
-<div class="my-component">
-  <h2>{title}</h2>
-  <slot />
-</div>
-```
-
-
 
 ---
 
+## Deployment
 
+`npm run build` produces a fully static site in `dist/`. You can deploy it in either of two ways:
 
-# Additional info
-## Best practices
-1. **Always test production build locally before deploying**
-   ```bash
-   docker compose run --rm build
-   docker compose --profile prod up prod
-   ```
-
-2. **Keep dev and prod environments separate**
-   - Dev = `localhost:3000` (unoptimized, for development)
-   - Prod = `localhost:3001` (optimized, for testing and deployment)
-
-3. **Check dist/ folder size**
-   ```bash
-   du -sh dist/
-   ```
-   Typical Astro site: 50-200 KB
-
-4. **Use environment variables for different configs**
-   ```javascript
-   // astro.config.mjs
-   const isProduction = process.env.NODE_ENV === 'production';
-   ```
-
-5. **Monitor build logs for warnings**
-   ```bash
-   docker compose run --rm build 2>&1 | grep -i warning
-   ```
-
-
-
-## Quick commands
-```bash
-# Start development
-docker compose up dev
-
-# Build for production
-docker compose run --rm build
-
-# Preview production build
-docker compose --profile prod up prod
-
-# Stop all services
-docker compose down
-
-# View logs
-docker compose logs -f dev
-
-# Rebuild Docker image
-docker compose build --no-cache dev
-```
-
-
+- **Static host** (GitHub Pages, Netlify, Cloudflare Pages…): build with `docker compose run --rm dev npm run build` and upload `dist/`.
+- **Container:** build the production image from `Dockerfile.prod`. It runs nginx as a non-root user on port 8080.
 
 ---
 
+## Troubleshooting
 
+**Hot reload doesn't pick up file changes** (common with Docker Desktop on Windows)
+Add polling to `astro.config.mjs`, inside the `vite` block:
 
-# References
-- [Bulma framework](https://bulma.io/)
-- [Astro - Installation guide](https://docs.astro.build/en/install-and-setup/)
-- [Astro - Project structure](https://docs.astro.build/en/basics/project-structure/)
-- [Astro - Cloudflare deployment](https://docs.astro.build/en/guides/deploy/cloudflare/)
-- [Astro - Components](https://docs.astro.build/en/basics/astro-components/)
+```js
+server: { watch: { usePolling: true } },
+```
+
+**`npm ci` fails on Apple Silicon / ARM machines**
+The lockfile may only contain Linux x64 builds of esbuild, rollup and sharp. Regenerate it once and commit it:
+
+```bash
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app -w /app node:22-slim npm install --package-lock-only
+```
+
+On Windows, leave out the `-u ...` part.
+
+**Updated dependencies don't show up in the dev server**
+The dev container keeps `node_modules` in its own volume. Recreate it with `docker compose up --build -V dev`.

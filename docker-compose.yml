@@ -1,6 +1,6 @@
 services:
   # ========== DEVELOPMENT ==========
-  # Command: docker compose up dev
+  # docker compose up dev   →  http://localhost:3000
   dev:
     build:
       context: .
@@ -11,16 +11,17 @@ services:
       - .:/app
       - /app/node_modules
     ports:
-      - "127.0.0.1:3000:4321"
+      - "3000:4321"
     environment:
       - NODE_ENV=development
+      # Uncomment if hot reload doesn't fire (common with Docker Desktop on Windows/macOS):
+      # - CHOKIDAR_USEPOLLING=true
     stdin_open: true
     tty: true
 
 
-  # ========== PRODUCTION ==========
-  # Use this to build your site for production
-  # Command: docker compose run --rm build
+  # ========== BUILD ==========
+  # docker compose run --rm build   →  writes ./dist on the host
   build:
     build:
       context: .
@@ -38,22 +39,20 @@ services:
       - build
 
 
-  # ========== PREVIEW ==========
-  # Use this to preview the production build locally
-  # Command: docker compose --profile prod up prod
+  # ========== PRODUCTION PREVIEW ==========
+  # docker compose --profile prod up --build prod   →  http://localhost:3000
+  # Serves the dist/ baked into the image (no bind mount), i.e. exactly what you'd deploy.
   prod:
     build:
       context: .
       dockerfile: Dockerfile.prod
       target: runtime
     container_name: astro-prod
-    user: "node"
-    volumes:
-      - ./dist:/app/dist:ro
     ports:
-      - "127.0.0.1:3000:4321"
-    environment:
-      - NODE_ENV=production
+      - "3000:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
     security_opt:
       - no-new-privileges:true
     cap_drop:

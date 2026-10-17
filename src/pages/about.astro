@@ -1,0 +1,91 @@
+---
+// About page: text + side box, values grid, team (Bulma media objects).
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/Section.astro';
+import FeatureList from '../components/FeatureList.astro';
+import { CONTACT } from '../config';
+import type { Feature } from '../lib/types';
+
+const values: Feature[] = [
+  { title: 'First value', text: 'What it means in practice, in one or two sentences.' },
+  { title: 'Second value', text: 'A concrete example of how it shows up in your work.' },
+  { title: 'Third value', text: 'Why it matters to the people you work with.' },
+  { title: 'Fourth value', text: 'Keep each one short; four is usually enough.' },
+];
+
+const team = [
+  { name: 'Person One', role: 'Founder', bio: 'One sentence about background and responsibilities.' },
+  { name: 'Person Two', role: 'Engineering', bio: 'One sentence about background and responsibilities.' },
+  { name: 'Person Three', role: 'Operations', bio: 'One sentence about background and responsibilities.' },
+  { name: 'Person Four', role: 'Design', bio: 'One sentence about background and responsibilities.' },
+];
+
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2);
+---
+
+<PageLayout title="About" subtitle="Who we are, how we work and who you'll be talking to.">
+  <Section>
+    <div class="columns">
+      <div class="column is-7">
+        <div class="content">
+          <h2>Our story</h2>
+          <p>
+            Start with why the organization exists and what problem it set out to solve. Two or three sentences are
+            enough here.
+          </p>
+          <p>
+            Then explain what you do today and for whom. Mention the kind of clients or users you work with, the
+            places you operate in, or the size of the team, whatever is most useful to a first-time visitor.
+          </p>
+          <h3>What makes us different</h3>
+          <ul>
+            <li>A specific practice or method you follow</li>
+            <li>A relevant certification, partnership or result</li>
+            <li>Something visitors usually ask about</li>
+          </ul>
+        </div>
+      </div>
+      <div class="column is-4 is-offset-1">
+        <aside class="box">
+          <p class="title is-6 mb-3">Facts</p>
+          <table class="table is-fullwidth is-narrow mb-0">
+            <tbody>
+              <tr><th scope="row">Founded</th><td>2016</td></tr>
+              <tr><th scope="row">Location</th><td>{CONTACT.address.at(-1)}</td></tr>
+              <tr><th scope="row">Team</th><td>12 people</td></tr>
+              <tr><th scope="row">Languages</th><td>English, Spanish</td></tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="values" title="Our values" subtle>
+    <FeatureList items={values} cols={4} boxed />
+  </Section>
+
+  <Section id="team" title="Team" lead="The people you'll work with.">
+    <div class="columns is-multiline">
+      {team.map((p) => (
+        <div class="column is-6-tablet is-3-desktop">
+          <article class="media">
+            <figure class="media-left">
+              <span class="avatar" aria-hidden="true">{initials(p.name)}</span>
+            </figure>
+            <div class="media-content">
+              <p class="has-text-weight-semibold mb-0">{p.name}</p>
+              <p class="is-size-7 has-text-grey mb-2">{p.role}</p>
+              <p class="is-size-6">{p.bio}</p>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+  </Section>
+</PageLayout>
