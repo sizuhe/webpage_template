@@ -12,14 +12,9 @@ html {
   scroll-padding-top: 4.5rem;   // anchor targets don't hide under the navbar
 }
 
-// Sticky footer: short pages still push the footer to the bottom
+// The site shell handles the sticky footer and sidebar layout.
 body {
-  display: flex;
-  flex-direction: column;
   min-height: 100vh;
-}
-main {
-  flex: 1 0 auto;
 }
 
 address {
@@ -29,6 +24,14 @@ address {
 :focus-visible {
   outline: 2px solid cv.getVar("link");
   outline-offset: 2px;
+}
+
+body {
+  font-weight: var(--site-font-weight-regular, 400);
+}
+
+strong {
+  font-weight: var(--site-font-weight-bold, 700);
 }
 
 /* ----- HELPERS ----- */

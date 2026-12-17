@@ -1,15 +1,16 @@
 ---
-// Bulma card for one blog post (used on the home page and the blog index).
+// Bulma card for one project (used on the home page and projects index).
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { formatDate, postUrl } from '../lib/posts';
+import { formatDate } from '../lib/date';
+import { projectUrl } from '../lib/projects';
 
 interface Props {
-  post: CollectionEntry<'posts'>;
+  project: CollectionEntry<'projects'>;
 }
-const { post } = Astro.props;
-const { title, description, date, cover, tags } = post.data;
-const url = postUrl(post);
+const { project } = Astro.props;
+const { title, description, date, cover, tags } = project.data;
+const url = projectUrl(project);
 ---
 
 <article class="card is-fullheight">

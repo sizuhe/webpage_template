@@ -1,0 +1,31 @@
+---
+import ToggleTheme from './ToggleTheme.astro';
+import { NAV, NAV_CTA, SITE } from '../config';
+
+const path = Astro.url.pathname;
+---
+
+<aside class="site-sidebar">
+  <a class="site-brand" href="/" aria-label={`${SITE.name} home`}>{SITE.name}</a>
+  <nav aria-label="Main navigation">
+    <ul class="site-nav">
+      {NAV.map((item) => {
+        const active =
+          (item.section === 'home' && path === '/') ||
+          (item.href.startsWith('/projects/') && path.startsWith('/projects/'));
+        return (
+          <li>
+            <a class:list={{ 'is-active': active }} href={item.href} aria-current={active ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <div class="site-sidebar-bottom">
+    {NAV_CTA && <a class="button is-primary is-fullwidth" href={NAV_CTA.href}>{NAV_CTA.label}</a>}
+    {SITE.themeToggle && <ToggleTheme />}
+  </div>
+</aside>

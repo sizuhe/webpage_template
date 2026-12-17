@@ -1,0 +1,35 @@
+---
+import Icon from '../../components/Icon.astro';
+---
+
+<section id="home" class="hero is-medium is-subtle">
+  <div class="hero-body">
+    <div class="container">
+      <div class="columns is-vcentered">
+        <div class="column is-7">
+          <h1 class="title is-1">Thoughtful work, built to make a difference</h1>
+          <p class="subtitle is-5 measure mt-4">
+            A short introduction to your work, the people you work with and the problems you solve.
+          </p>
+          <div class="buttons mt-5">
+            <a class="button is-primary is-medium" href="/#projects">View selected work</a>
+            <a class="button is-medium" href="/#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="column is-4 is-offset-1">
+          <div class="box">
+            <p class="title is-6 mb-3">At a glance</p>
+            <ul>
+              {['A specific fact about your work', 'Where you work and with whom', 'What makes your approach distinct'].map((highlight) => (
+                <li class="icon-text mb-2 is-flex-wrap-nowrap">
+                  <span class="icon has-text-primary"><Icon name="check" /></span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,21 +1,19 @@
 /**
  * Site-wide settings.
  *
- * Everything that is shared between pages lives here: site identity, SEO defaults,
- * navigation, footer, social links and contact details. Page-specific text lives in
- * the page itself (src/pages/*), and long-form content in src/content/.
+ * Shared site identity, SEO defaults, navigation, typography and contact details.
  *
  * Keep `SITE.url` in sync with `site` in astro.config.mjs (used for canonical URLs).
  */
 
 /* ----- SITE ----- */
 export const SITE = {
-  name: 'Company Name',
+  name: 'Portfolio',
   /** Default <title> for pages that don't set one. */
-  title: 'Company Name',
+  title: 'Portfolio',
   /** Pattern for page titles. `%s` is replaced by the page title. */
-  titleTemplate: '%s | Company Name',
-  description: 'A short, plain description of what this site is about (150–160 characters works best for search results).',
+  titleTemplate: '%s | Portfolio',
+  description: 'A portfolio of selected work, skills and services.',
   url: 'https://example.com',
   locale: 'en',
   /** Default social preview image, path inside /public. Leave empty to omit. */
@@ -23,8 +21,19 @@ export const SITE = {
   /** `index, follow` for production. Use `noindex, nofollow` while the site is private. */
   robots: 'index, follow',
   keywords: [] as string[],
-  /** Show the light/dark toggle in the navbar. Bulma follows the OS setting either way. */
+  /** Show the light/dark toggle in the sidebar. Bulma follows the OS setting either way. */
   themeToggle: true,
+} as const;
+
+export const FONTS = {
+  primary: {
+    family: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    weights: { regular: 400, semibold: 600, bold: 700 },
+  },
+  code: {
+    family: 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace',
+    weights: { regular: 400 },
+  },
 } as const;
 
 /* ----- CONTACT ----- */
@@ -50,25 +59,20 @@ export interface NavLink {
 export interface NavItem extends NavLink {
   /** Turns the item into a Bulma navbar dropdown. */
   children?: NavLink[];
+  /** Matching section ID on the home page for sidebar links. */
+  section?: string;
 }
 
 export const NAV: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about/' },
-  {
-    label: 'Services',
-    href: '/services/',
-    children: [
-      { label: 'Overview', href: '/services/' },
-      { label: 'Plans', href: '/services/#plans' },
-      { label: 'FAQ', href: '/services/#faq' },
-    ],
-  },
-  { label: 'Blog', href: '/blog/' },
+  { label: 'Home', href: '/', section: 'home' },
+  { label: 'About', href: '/#about', section: 'about' },
+  { label: 'Services', href: '/#services', section: 'services' },
+  { label: 'Projects', href: '/projects/', section: 'projects' },
+  { label: 'Contact', href: '/#contact', section: 'contact' },
 ];
 
-/** Call-to-action button on the right of the navbar. Set to `null` to hide it. */
-export const NAV_CTA: NavLink | null = { label: 'Contact', href: '/contact/' };
+/** Sidebar call-to-action. Set to `null` to hide it. */
+export const NAV_CTA: NavLink | null = { label: 'Contact', href: '/#contact' };
 
 /* ----- FOOTER ----- */
 export interface FooterColumn {
@@ -85,7 +89,7 @@ export const FOOTER = {
       links: [
         { label: 'About', href: '/about/' },
         { label: 'Services', href: '/services/' },
-        { label: 'Blog', href: '/blog/' },
+        { label: 'Projects', href: '/projects/' },
       ],
     },
     {
@@ -134,11 +138,11 @@ export const SOCIALS: Social[] = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: 'linkedin' },
 ];
 
-/* ----- BLOG ----- */
-export const BLOG = {
-  title: 'Blog',
-  description: 'News, notes and updates.',
-  /** How many posts the home page shows. */
+/* ----- PROJECTS ----- */
+export const PROJECTS = {
+  title: 'Projects',
+  description: 'Selected projects and case studies.',
+  /** How many projects the home page shows. */
   homeCount: 3,
 };
 
@@ -151,7 +155,7 @@ export interface DefaultProps {
   image?: string;
   robots?: string;
   keywords?: string[];
-  /** Open Graph type: `article` for blog posts, `website` for everything else. */
+  /** Open Graph type: `article` for long-form project pages, `website` otherwise. */
   type?: 'website' | 'article';
 }
 

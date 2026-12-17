@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Section from '../../components/Section.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { PROJECTS } from '../../config';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+---
+
+<PageLayout title={PROJECTS.title} subtitle={PROJECTS.description}>
+  <Section>
+    {projects.length > 0 ? (
+      <div class="columns is-multiline">
+        {projects.map((project) => (
+          <div class="column is-4-desktop is-6-tablet">
+            <ProjectCard project={project} />
+          </div>
+        ))}
+      </div>
+    ) : (
+      <p class="has-text-grey">No projects yet.</p>
+    )}
+  </Section>
+</PageLayout>

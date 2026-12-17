@@ -1,0 +1,42 @@
+---
+import Section from '../../components/Section.astro';
+import { SITE } from '../../config';
+---
+
+<Section id="about" subtle>
+  <div class="columns is-vcentered">
+    <div class="column is-6">
+      <h2 class="title is-3">About {SITE.name}</h2>
+      <div class="content">
+        <p>
+          Introduce yourself, your experience and the kind of work you enjoy doing. Keep the story specific
+          to the people you want to reach.
+        </p>
+        <p>Add a second detail that helps visitors understand your perspective or approach.</p>
+      </div>
+      <a class="button is-primary is-outlined" href="/about/">More about me</a>
+    </div>
+    <div class="column is-5 is-offset-1">
+      <nav class="level is-mobile box" aria-label="Portfolio at a glance">
+        <div class="level-item has-text-centered">
+          <div>
+            <p class="is-size-7 has-text-grey mb-1">Years</p>
+            <p class="title is-4">10</p>
+          </div>
+        </div>
+        <div class="level-item has-text-centered">
+          <div>
+            <p class="is-size-7 has-text-grey mb-1">Projects</p>
+            <p class="title is-4">20</p>
+          </div>
+        </div>
+        <div class="level-item has-text-centered">
+          <div>
+            <p class="is-size-7 has-text-grey mb-1">Clients</p>
+            <p class="title is-4">12</p>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</Section>

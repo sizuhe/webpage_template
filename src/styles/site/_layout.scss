@@ -1,0 +1,93 @@
+@use "bulma/sass/utilities/css-variables" as cv;
+
+.site-shell {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.site-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  height: 100vh;
+  padding: 2rem 1.25rem;
+  border-right: 1px solid cv.getVar("border-weak");
+  background-color: cv.getVar("scheme-main");
+}
+
+.site-brand {
+  color: cv.getVar("text-strong");
+  font-size: 1.25rem;
+  font-weight: cv.getVar("weight-bold");
+}
+
+.site-nav {
+  display: grid;
+  gap: 0.25rem;
+
+  a {
+    display: block;
+    padding: 0.65rem 0.75rem;
+    border-radius: cv.getVar("radius");
+    color: cv.getVar("text");
+
+    &:hover,
+    &.is-active {
+      background-color: cv.getVar("background");
+      color: cv.getVar("link");
+    }
+  }
+}
+
+.site-sidebar-bottom {
+  margin-top: auto;
+}
+
+.site-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+
+  main {
+    flex: 1 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-shell {
+    display: block;
+  }
+
+  .site-sidebar {
+    position: static;
+    height: auto;
+    gap: 1rem;
+    padding: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid cv.getVar("border-weak");
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+
+    a {
+      padding: 0.5rem;
+    }
+  }
+
+  .site-sidebar-bottom {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0;
+
+    .button {
+      width: auto;
+      margin-top: 0 !important;
+    }
+  }
+}

@@ -1,22 +1,18 @@
-# Engineering Portfolio Template
+# Astro Website Template
 
-A personal portfolio site for engineers, built with **Astro**, **Bulma** and **Alpine.js** and run entirely in Docker.
+A static website template built with **Astro**, **Bulma**, **Alpine.js** and **Sass**. Docker Compose provides development, build and production-preview environments.
 
-- Sidebar navigation that highlights the section you're reading, plus an availability badge
-- Home page sections: Hero, About, Experience, Awards, Projects and Contact
-- A project archive page and a separate page for each project, written in Markdown
-- Beige light theme and warm dark theme, with a toggle button
-- Builds to static HTML; the production image serves it with nginx
+The repository is organized so page structure, reusable UI, site-wide settings, styles and structured Markdown collections can be changed independently. Use this README as a map of those relationships and the commands for working with them; site-specific material belongs in the source files, not here.
 
-All content is placeholder ("John Doe"). Replace it with your own: see [Customize](#customize).
-
-| | Version |
+| Tool | Version |
 |---|---|
 | Astro | 6.4.2 |
 | Bulma | 1.0.4 |
 | Alpine.js | 3.15.12 |
 | Sass | 1.100.0 |
-| Node (inside Docker) | 22 (Astro needs ≥ 22.12) |
+| Node (Docker) | 22 |
+
+Dependency versions are pinned in `package.json` and `package-lock.json`. Astro 6 requires Node 22.12 or newer.
 
 ---
 
@@ -26,130 +22,110 @@ All content is placeholder ("John Doe"). Replace it with your own: see [Customiz
 docker compose up dev
 ```
 
-Open http://localhost:3000. Pages reload automatically when you save a file.
+Open <http://localhost:3000>. The development server watches the mounted source tree and refreshes the browser as files change.
 
 ## Commands
 
-| Task | Command | URL |
+| Task | Command | Result |
 |---|---|---|
-| Start the dev server | `docker compose up dev` | http://localhost:3000 |
-| Build static files into `./dist` | `docker compose run --rm dev npm run build` | — |
-| Run the production image (nginx) | `docker compose --profile prod up --build prod` | http://localhost:3000 |
-| Reinstall dependencies after editing `package.json` | `docker compose up --build -V dev` | — |
+| Start development server | `docker compose up dev` | <http://localhost:3000> |
+| Build static output | `docker compose --profile build run --rm build` | Writes `dist/` |
+| Preview production image | `docker compose --profile prod up --build prod` | <http://localhost:3000> |
+| Rebuild dev image and dependency volume | `docker compose up --build -V dev` | Reinstalls packages |
+| Stop running services | `docker compose down` | Stops Compose services |
+
+The equivalent local Node workflow is `npm ci`, `npm run dev`, `npm run build` and `npm run preview`.
 
 ---
 
-## Customize
+## Repository map
 
-### 1. Basic setup
-
-1. Put your name, links, about text, skills, experience and awards in `src/config.ts`.
-2. Replace the example projects in `src/content/projects/` (see [Adding a project](#adding-a-project)).
-3. Put your résumé at `public/cv.pdf`.
-4. Set `site` in `astro.config.mjs` to your real URL. It's used for canonical links and social previews.
-
-### Adding a project
-
-Create one Markdown file per project in `src/content/projects/`. The fields are checked at build time, so a typo stops the build and shows an error instead of producing a broken card.
-
-```md
----
-title: My Project
-summary: One or two sentences (max 320 characters).
-category: avionics        # avionics | space | structures | robotics | software | testing
-date: 2026-05-01          # used for sorting
-period: 2025–2026         # optional, shown instead of the year
-highlights:               # optional
-  - EKF sensor fusion
-  - 45 min endurance
-achievement: 1st place, Some Competition   # optional trophy line
-tags: [C, Embedded]       # tech stack
-featured: true            # show on the home page
-cover: ./my-project.png   # optional image placed next to the .md file
-repo: https://github.com/you/my-project   # optional
-demo: https://example.com                 # optional
-draft: false              # true = only visible in the dev server
----
-
-Write-up in Markdown…
-```
-
-The category labels are in `CATEGORIES` in `src/config.ts`. Their dot colours are the `--cat-*` variables in `src/styles/_tokens.scss`.
-
-### Home-page sections
-
-Each section is a component in `src/components/sections/`. To reorder or remove one, edit the list in `src/pages/index.astro`, then update `NAV` in `src/config.ts` so the sidebar matches.
-
-### Colours and theme
-
-All colours and fonts are CSS variables in `src/styles/_tokens.scss`.
-
-- The site follows the visitor's light or dark OS setting. The moon/sun button overrides it, and the choice is remembered in `localStorage`.
-- **Dark-only site:** copy the dark values into the first `:root` block and remove the toggle button from `src/components/Sidebar.astro`.
-
----
-
-## Project structure
-
-```
+```text
 .
 ├── src/
-│   ├── config.ts                 ← your data (name, links, about, skills, experience, awards)
-│   ├── content/projects/*.md     ← one file per project
-│   ├── content.config.ts         project fields, checked at build time
-│   ├── components/
-│   │   ├── sections/             Hero, About, Experience, Awards, Projects, Contact
-│   │   ├── Sidebar.astro         navigation, availability badge, theme toggle
-│   │   ├── ProjectCard.astro     project card on the home page
-│   │   ├── Section.astro         shared section header
-│   │   ├── DotList.astro         "• item • item" lists
-│   │   ├── Icon.astro            inline SVG icons
-│   │   └── Footer.astro
-│   ├── layouts/BaseLayout.astro  <head>, sidebar and main page shell
-│   ├── lib/
-│   │   ├── alpine.js             all interactivity: menu, theme, scroll-spy, copy button
-│   │   └── projects.ts           project sorting and filtering helpers
-│   ├── pages/                    index, projects/ (archive + detail pages), 404
-│   └── styles/
-│       ├── global.scss           loads Bulma and the two files below
-│       ├── _tokens.scss          ← colours and fonts
-│       └── _site.scss            layout and components
-├── public/                       favicon.svg, cv.pdf (add yours)
-├── astro.config.mjs
-├── docker-compose.yml            dev and prod services
-├── Dockerfile.dev                Node image for the dev server
-├── Dockerfile.prod               builds the site, then serves dist/ with nginx
-└── nginx.conf                    page routing, 404 page and caching for production
+│   ├── components/          Reusable interface components
+│   ├── config.ts            Shared site settings and navigation
+│   ├── content/
+│   │   ├── projects/        Markdown collection entries
+│   │   └── sections/        Home-page section components
+│   ├── content.config.ts    Collection loader and validation schema
+│   ├── layouts/             Shared page shell
+│   ├── lib/                 Collection helpers and browser interactions
+│   ├── pages/               File-based routes
+│   ├── plugins/             Markdown processing extensions
+│   └── styles/              Sass entry point, tokens and partials
+├── public/                  Static files copied to the build output
+├── scripts/                 Local utility scripts
+├── astro.config.mjs         Astro, Vite and Markdown configuration
+├── docker-compose.yml       Development, build and preview services
+├── Dockerfile.dev           Development image
+├── Dockerfile.prod          Static build and nginx runtime stages
+└── nginx.conf               Production static-file server configuration
 ```
 
 ---
 
-## Deployment
+## How the application is organized
 
-`npm run build` produces a fully static site in `dist/`. You can deploy it in either of two ways:
+Astro turns files in `src/pages/` into routes. The home page assembles its sections and wraps them in the shared layout; project pages are generated from the Markdown collection. Shared components, site configuration, interaction code and styling live in separate directories.
 
-- **Static host** (GitHub Pages, Netlify, Cloudflare Pages…): build with `docker compose run --rm dev npm run build` and upload `dist/`.
-- **Container:** build the production image from `Dockerfile.prod`. It runs nginx as a non-root user on port 8080.
+### Main files and relationships
+
+- `src/pages/index.astro` assembles the home page by importing section components.
+- `src/pages/` defines routes. The project index reads the collection; `src/pages/projects/[...id].astro` generates a page for each collection entry.
+- `src/layouts/BaseLayout.astro` supplies the document head, global styles, sidebar, page slot and footer. Pages use it to share the site shell.
+- `src/content/sections/` contains the home-page section components. Change their order in `index.astro`.
+- `src/components/` contains reusable interface components used by pages, sections and the layout.
+- `src/config.ts` centralizes site-wide settings, navigation, fonts and other values used by multiple components. Navigation IDs must match the corresponding section IDs on the home page.
+- `src/content/projects/` contains the Markdown entries used to generate collection pages.
+- `src/content.config.ts` defines the collection loader and validates its frontmatter. Update this schema when changing the collection's data shape.
+- `src/lib/projects.ts` contains shared collection queries and ordering logic used by the home and collection pages.
+- `src/lib/alpine.js` contains client-side interactions. Astro components provide the markup and Alpine attributes that connect to these behaviors.
+- `src/plugins/` contains Markdown rendering extensions configured in `astro.config.mjs`.
+- `src/styles/global.scss` loads Bulma and the site's Sass files. `_variables.scss` and `_colors.scss` hold shared design tokens; `_site.scss` and `site/` hold site-specific styling.
+- `public/` is copied into the generated site as-is. Put static files there when they do not need to be imported or transformed by Astro.
+
+### Adding or changing code
+
+- Add a route as an Astro file under `src/pages/`. Import `BaseLayout` when it should use the shared page shell.
+- Add or change a home-page section in `src/content/sections/`, then import it in `src/pages/index.astro`. If it should appear in sidebar navigation, keep its section ID and the corresponding entry in `NAV` in `src/config.ts` in sync.
+- Put reusable UI in `src/components/` rather than duplicating markup across pages.
+- Keep collection data definitions in `src/content.config.ts` and shared collection access in `src/lib/`. Astro validates entries against the schema during development/build.
+- Put component styles in the existing Sass structure and use the shared tokens where practical.
+- Update `astro.config.mjs` for Astro/Vite or Markdown processing configuration. Set its `site` value to the deployed base URL so canonical URLs are correct.
+
+### Styling and theme
+
+`src/styles/global.scss` is the Sass entry point. Edit `_colors.scss` and `_variables.scss` for shared color and typography tokens, and use the files in `site/` for layout and component styles. Font families and weights are configured in `FONTS` in `src/config.ts`.
+
+The initial theme follows the operating system unless a saved choice exists. The sidebar toggle switches themes and stores the choice in `localStorage`; its behavior is implemented in `ToggleTheme.astro` and initialized by `BaseLayout.astro`.
+
+---
+
+## Docker and build setup
+
+- `Dockerfile.dev` installs dependencies and runs Astro's development server as the unprivileged `node` user.
+- `docker-compose.yml` mounts the repository into the dev container, keeps `node_modules` in a separate volume, and maps host port `3000` to Astro's port `4321`.
+- `Dockerfile.prod` has a Node build stage that runs `npm ci` and `npm run build`, followed by an unprivileged nginx runtime stage that serves `dist/` on port `8080`.
+- The Compose `build` profile runs the build stage with the repository mounted, so the generated `dist/` is available on the host. The `prod` profile runs the nginx image; its container uses a read-only filesystem with limited privileges.
+- `nginx.conf` configures static-file routing, 404 handling, compression and long-lived caching for Astro's hashed assets.
+
+For static hosting, run the build command and publish the resulting `dist/` directory. For container hosting, build and run the production image using the `prod` Compose service.
 
 ---
 
 ## Troubleshooting
 
-**Hot reload doesn't pick up file changes** (common with Docker Desktop on Windows)
-Add polling to `astro.config.mjs`, inside the `vite` block:
+**File changes are not detected in Docker Desktop:** Enable polling in the `vite` section of `astro.config.mjs`:
 
 ```js
 server: { watch: { usePolling: true } },
 ```
 
-**`npm ci` fails on Apple Silicon / ARM machines**
-The lockfile may only contain Linux x64 builds of esbuild, rollup and sharp. Regenerate it once and commit it:
+Alternatively, uncomment `CHOKIDAR_USEPOLLING=true` in the `dev` service in `docker-compose.yml`.
+
+**Dependencies changed but the dev container still uses the old install:** Rebuild the image and recreate its dependency volume:
 
 ```bash
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app -w /app node:22-slim npm install --package-lock-only
+docker compose up --build -V dev
 ```
-
-On Windows, leave out the `-u ...` part.
-
-**Updated dependencies don't show up in the dev server**
-The dev container keeps `node_modules` in its own volume. Recreate it with `docker compose up --build -V dev`.

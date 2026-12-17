@@ -2,18 +2,6 @@
 // Loaded once from layouts/BaseLayout.astro.
 import Alpine from 'alpinejs';
 
-// Navbar: mobile burger menu.
-// Usage: <nav x-data="navbar"> … <button x-on:click="toggle()">
-Alpine.data('navbar', () => ({
-  open: false,
-  toggle() {
-    this.open = !this.open;
-  },
-  close() {
-    this.open = false;
-  },
-}));
-
 // Light/dark switch. Bulma reads `data-theme` on <html>; without it, Bulma follows the OS.
 // The saved choice is applied before paint by the inline script in BaseLayout.astro.
 Alpine.data('themeToggle', () => ({

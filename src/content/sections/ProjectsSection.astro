@@ -1,0 +1,27 @@
+---
+import Icon from '../../components/Icon.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Section from '../../components/Section.astro';
+import { PROJECTS } from '../../config';
+import { getProjects } from '../../lib/projects';
+
+const projects = (await getProjects()).slice(0, PROJECTS.homeCount);
+---
+
+<Section id="projects" title="Selected projects">
+  {projects.length > 0 ? (
+    <div class="columns is-multiline">
+      {projects.map((project) => (
+        <div class="column is-4-desktop is-6-tablet">
+          <ProjectCard project={project} />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <p class="has-text-grey">No projects yet.</p>
+  )}
+  <a class="icon-text mt-2" href="/projects/">
+    <span>All projects</span>
+    <span class="icon"><Icon name="arrow-right" /></span>
+  </a>
+</Section>

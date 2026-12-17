@@ -2,17 +2,17 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// One Markdown file in src/content/posts/ = one blog post at /blog/<file-name>/.
-// Frontmatter is validated at build time, so a typo fails the build instead of rendering a broken page.
-const posts = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
+// One Markdown file in src/content/projects/ = one project detail page.
+// Frontmatter is validated at build time so malformed entries fail clearly.
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
       description: z.string().max(200), // used on cards and as the meta description
       date: z.coerce.date(), // "2026-10-17"
       updated: z.coerce.date().optional(),
-      author: z.string().optional(),
+      client: z.string().optional(),
       tags: z.array(z.string()).default([]),
       cover: image().optional(), // path relative to the .md file
       coverAlt: z.string().default(''),
@@ -20,4 +20,4 @@ const posts = defineCollection({
     }),
 });
 
-export const collections = { posts };
+export const collections = { projects };

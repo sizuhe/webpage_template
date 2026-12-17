@@ -1,0 +1,30 @@
+---
+import FeatureList from '../../components/FeatureList.astro';
+import Section from '../../components/Section.astro';
+import type { Feature } from '../../lib/types';
+
+const services: Feature[] = [
+  {
+    icon: 'layers',
+    title: 'First service',
+    text: 'Describe a capability and the practical outcome it provides.',
+    href: '/services/',
+  },
+  {
+    icon: 'shield',
+    title: 'Second service',
+    text: 'Explain who this work is for and the problem it helps solve.',
+    href: '/services/',
+  },
+  {
+    icon: 'chart',
+    title: 'Third service',
+    text: 'Use a concrete example or result to make the offer specific.',
+    href: '/services/',
+  },
+];
+---
+
+<Section id="services" title="What I do" lead="A short introduction to the services or expertise you offer.">
+  <FeatureList items={services} cols={3} />
+</Section>

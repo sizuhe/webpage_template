@@ -1,136 +1,16 @@
 ---
-// Home page: hero, features, two-column intro, latest posts, call to action.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
-import FeatureList from '../components/FeatureList.astro';
-import PostCard from '../components/PostCard.astro';
-import CallToAction from '../components/CallToAction.astro';
-import Icon from '../components/Icon.astro';
-import { BLOG, SITE } from '../config';
-import { getPosts } from '../lib/posts';
-import type { Feature } from '../lib/types';
-
-const features: Feature[] = [
-  {
-    icon: 'layers',
-    title: 'First service',
-    text: 'Two or three sentences describing what this is and who it is for. Keep it concrete.',
-    href: '/services/',
-  },
-  {
-    icon: 'shield',
-    title: 'Second service',
-    text: 'Explain the outcome a visitor gets, not the internal process behind it.',
-    href: '/services/',
-  },
-  {
-    icon: 'chart',
-    title: 'Third service',
-    text: 'If a number or a short example helps, put it here instead of an adjective.',
-    href: '/services/',
-  },
-];
-
-const highlights = ['A specific fact about the organization', 'Where you work and with whom', 'How long you have been doing it'];
-
-const latest = (await getPosts()).slice(0, BLOG.homeCount);
+import HeroSection from '../content/sections/HeroSection.astro';
+import ServicesSection from '../content/sections/ServicesSection.astro';
+import AboutSection from '../content/sections/AboutSection.astro';
+import ProjectsSection from '../content/sections/ProjectsSection.astro';
+import ContactSection from '../content/sections/ContactSection.astro';
 ---
 
 <BaseLayout>
-  <section class="hero is-medium is-subtle">
-    <div class="hero-body">
-      <div class="container">
-        <div class="columns is-vcentered">
-          <div class="column is-7">
-            <h1 class="title is-1">A clear headline that says what you do</h1>
-            <p class="subtitle is-5 measure mt-4">
-              One or two sentences that explain who the site is for and what they can do here.
-            </p>
-            <div class="buttons mt-5">
-              <a class="button is-primary is-medium" href="/contact/">Get in touch</a>
-              <a class="button is-medium" href="/services/">See services</a>
-            </div>
-          </div>
-          <div class="column is-4 is-offset-1">
-            <div class="box">
-              <p class="title is-6 mb-3">At a glance</p>
-              <ul>
-                {highlights.map((h) => (
-                  <li class="icon-text mb-2 is-flex-wrap-nowrap">
-                    <span class="icon has-text-primary"><Icon name="check" /></span>
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <Section id="services" title="What we do" lead="A short line introducing the services below.">
-    <FeatureList items={features} cols={3} />
-  </Section>
-
-  <Section id="about" subtle>
-    <div class="columns is-vcentered">
-      <div class="column is-6">
-        <h2 class="title is-3">About {SITE.name}</h2>
-        <div class="content">
-          <p>
-            A paragraph about the organization: what it does, since when and for whom. Write it the way you
-            would explain it to someone in person.
-          </p>
-          <p>A second, shorter paragraph with a detail that makes it specific.</p>
-        </div>
-        <a class="button is-primary is-outlined" href="/about/">More about us</a>
-      </div>
-      <div class="column is-5 is-offset-1">
-        <nav class="level is-mobile box">
-          <div class="level-item has-text-centered">
-            <div>
-              <p class="is-size-7 has-text-grey mb-1">Years</p>
-              <p class="title is-4">10</p>
-            </div>
-          </div>
-          <div class="level-item has-text-centered">
-            <div>
-              <p class="is-size-7 has-text-grey mb-1">Projects</p>
-              <p class="title is-4">120</p>
-            </div>
-          </div>
-          <div class="level-item has-text-centered">
-            <div>
-              <p class="is-size-7 has-text-grey mb-1">Clients</p>
-              <p class="title is-4">45</p>
-            </div>
-          </div>
-        </nav>
-      </div>
-    </div>
-  </Section>
-
-  {latest.length > 0 && (
-    <Section id="latest" title="Latest posts">
-      <div class="columns is-multiline">
-        {latest.map((post) => (
-          <div class="column is-4-desktop is-6-tablet">
-            <PostCard post={post} />
-          </div>
-        ))}
-      </div>
-      <a class="icon-text mt-2" href="/blog/">
-        <span>All posts</span>
-        <span class="icon"><Icon name="arrow-right" /></span>
-      </a>
-    </Section>
-  )}
-
-  <CallToAction
-    title="Have a project in mind?"
-    text="Tell us what you need and we'll reply within two working days."
-    primary={{ label: 'Contact us', href: '/contact/' }}
-    secondary={{ label: 'Read the FAQ', href: '/services/#faq' }}
-  />
+  <HeroSection />
+  <ServicesSection />
+  <AboutSection />
+  <ProjectsSection />
+  <ContactSection />
 </BaseLayout>

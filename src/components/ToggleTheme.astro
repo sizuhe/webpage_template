@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  type="button"
+  class="button theme-toggle is-fullwidth mt-3"
+  x-data="themeToggle"
+  x-on:click="toggle()"
+  aria-label="Toggle dark mode"
+  title="Toggle dark mode"
+>
+  <span class="icon">
+    <Icon name="moon" class="icon-moon" />
+    <Icon name="sun" class="icon-sun" />
+  </span>
+  <span>Toggle theme</span>
+</button>

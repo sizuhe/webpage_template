@@ -1,17 +1,11 @@
-/*
-Brand settings. These are passed to Bulma in main.scss, so every Bulma component
-(buttons, links, tags, focus rings, dark theme…) is generated from them.
-Change these first when re-branding; avoid hard-coding colours elsewhere.
-*/
+@use "colors" as colors;
 
-// Colours
-$primary: hsl(212, 58%, 33%);   // muted navy, used for buttons and accents
-$link: hsl(212, 62%, 40%);      // links (slightly lighter than primary for contrast in text)
+$primary: colors.$primary;
+$link: colors.$link;
 
-// Typography (system fonts: fast, no external requests).
-// To use a web font, add it in BaseLayout.astro and put its name first here.
-$family-primary: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$family-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+// Font families and weights are supplied by FONTS in src/config.ts.
+$family-primary: var(--site-font-primary, system-ui, sans-serif);
+$family-code: var(--site-font-code, ui-monospace, monospace);
 
 // Shape: small radii read as "normal website" rather than "app card"
 $radius-small: 0.125rem;
